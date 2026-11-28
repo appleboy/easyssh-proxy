@@ -113,8 +113,10 @@ type (
 	}
 )
 
-// returns ssh.Signer from user you running app home path + cutted key path.
-// (ex. pubkey,err := getKeyFile("/.ssh/id_rsa") )
+// returns ssh.Signer parsed from the private key file at keypath, as given
+// (it is not resolved against the home directory). A non-empty passphrase is
+// used to decrypt the key.
+// (ex. pubkey,err := getKeyFile("/home/user/.ssh/id_rsa", "") )
 func getKeyFile(keypath, passphrase string) (ssh.Signer, error) {
 	var pubkey ssh.Signer
 	var err error
