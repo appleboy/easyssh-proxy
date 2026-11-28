@@ -21,7 +21,7 @@ func main() {
 	reader := strings.NewReader(fileContents)
 
 	// Write a file to the remote server using the writeFile command.
-	// Second arguement specifies the number of bytes to write to the server from the reader.
+	// Second argument specifies the number of bytes to write to the server from the reader.
 	if err := ssh.WriteFile(reader, int64(len(fileContents)), "/home/user/foo.txt"); err != nil {
 		panic("Error: failed to write file to client")
 	}
